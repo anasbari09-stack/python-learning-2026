@@ -14,6 +14,12 @@ class PhoneBook:
         if not name in self.__persons:
             return None
         return self.__persons[name]
+    
+    def get_name(self, number:str):
+        for name , numbers in self.__persons.items():
+            if number in numbers:
+                return name
+        return None
 
 
     def all_entries(self):
@@ -67,6 +73,14 @@ class PhoneBookApplication:
             return
         for number in numbers:
             print(number)
+    def search_name(self):
+        number = input("number: ")
+        name = self.__phonebook.get_name(number)
+        if name == None:
+            print("unknown number")
+            return
+        print(name)
+        
 
     def exit(self):
         self.__filehandler.save_file(self.__phonebook.all_entries())
@@ -84,6 +98,8 @@ class PhoneBookApplication:
                 self.add_entry()
             elif command == "2":
                 self.search()
+            elif command == "3":
+                self.search_name()
             else:
                 self.help()
 
